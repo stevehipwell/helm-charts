@@ -22714,6 +22714,34 @@ entries:
   - annotations:
       artifacthub.io/changes: |-
         - kind: changed
+          description: "Update the PlantUML OCI image to v1.2026.10."
+    apiVersion: v2
+    appVersion: 1.2026.10
+    created: "2026-11-30T13:16:01.83419923Z"
+    description: Helm chart for PlantUML Server, a web application to generate UML
+      diagrams on-the-fly.
+    digest: 9ffeab11ab14f43582e2902c33dbb54fb0ca8f89f9319f9cb669d0def8a708c0
+    home: https://plantuml.com/
+    icon: https://raw.githubusercontent.com/stevehipwell/helm-charts/main/charts/plantuml/icon.png
+    keywords:
+    - plantuml
+    - diagram
+    - uml
+    - sequence
+    maintainers:
+    - email: steve.hipwell@gmail.com
+      name: stevehipwell
+    name: plantuml
+    sources:
+    - https://github.com/plantuml/plantuml-server/
+    - https://github.com/stevehipwell/helm-charts/
+    type: application
+    urls:
+    - https://github.com/stevehipwell/helm-charts/releases/download/plantuml-3.50.0/plantuml-3.50.0.tgz
+    version: 3.50.0
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
           description: "Update the PlantUML OCI image to v1.2026.8."
     apiVersion: v2
     appVersion: 1.2026.8
@@ -33399,4 +33427,4 @@ entries:
     urls:
     - https://github.com/stevehipwell/helm-charts/releases/download/vertical-pod-autoscaler-1.0.0/vertical-pod-autoscaler-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-23T15:31:14.590159132Z"
+generated: "2026-11-30T13:16:01.83528702Z"
