@@ -16,6 +16,12 @@
 
 ## [UNRELEASED]
 
+## [v3.50.0] - 2026-11-30
+
+### Changed
+
+- Update the _PlantUML_ OCI image to [v1.2026.10](https://github.com/plantuml/plantuml-server/releases/tag/v1.2026.10). ([#1424](https://github.com/stevehipwell/helm-charts/pull/1424)) @stevehipwell
+
 ## [v3.49.0] - 2026-09-08
 
 ### Changed
@@ -541,6 +547,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/stevehipwell/helm-charts/tree/main/charts/plantuml
+[v3.50.0]: https://github.com/stevehipwell/helm-charts/releases/tag/plantuml-3.50.0
 [v3.49.0]: https://github.com/stevehipwell/helm-charts/releases/tag/plantuml-3.49.0
 [v3.48.0]: https://github.com/stevehipwell/helm-charts/releases/tag/plantuml-3.48.0
 [v3.47.0]: https://github.com/stevehipwell/helm-charts/releases/tag/plantuml-3.47.0
