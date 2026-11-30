@@ -14,6 +14,17 @@
 
 ## [UNRELEASED]
 
+## [v5.28.0] - 2026-11-30
+
+### Added
+
+- Set `nexus.scripts.allowExecution` to `true` when `config.enabled` is set to `true` to support config automation. ([#1425](https://github.com/stevehipwell/helm-charts/pull/1425)) @stevehipwell
+
+### Changed
+
+- Update the _Nexus3_ OCI image to [v3.98.1](https://github.com/sonatype/nexus-public/releases/tag/release-3.98.1-01). ([#1425](https://github.com/stevehipwell/helm-charts/pull/1425)) @stevehipwell
+- Update the _Nexus3_ OCI image to `v3.98.3`. ([#1425](https://github.com/stevehipwell/helm-charts/pull/1425)) @stevehipwell
+
 ## [v5.27.0] - 2026-10-15
 
 ### Changed
@@ -1098,6 +1109,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/stevehipwell/helm-charts/tree/main/charts/nexus3
+[v5.28.0]: https://github.com/stevehipwell/helm-charts/releases/tag/nexus3-5.28.0
 [v5.27.0]: https://github.com/stevehipwell/helm-charts/releases/tag/nexus3-5.27.0
 [v5.26.2]: https://github.com/stevehipwell/helm-charts/releases/tag/nexus3-5.26.2
 [v5.26.1]: https://github.com/stevehipwell/helm-charts/releases/tag/nexus3-5.26.1
