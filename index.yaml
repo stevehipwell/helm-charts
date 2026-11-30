@@ -17556,6 +17556,41 @@ entries:
   - annotations:
       artifacthub.io/alternativeName: nexus
       artifacthub.io/changes: |-
+        - kind: added
+          description: "Set nexus.scripts.allowExecution to true when config.enabled is set to true to support config automation."
+        - kind: changed
+          description: "Update the Nexus3 OCI image to v3.98.1."
+        - kind: changed
+          description: "Update the Nexus3 OCI image to v3.98.3."
+    apiVersion: v2
+    appVersion: 3.98.3
+    created: "2026-11-30T18:35:13.460414493Z"
+    description: Helm chart for Sonatype Nexus 3 OSS.
+    digest: ec0d9018b848090eb0c9f9d0f4926ccf4805aa0a725a1d51cba30c3931b783ab
+    home: https://www.sonatype.com/products/sonatype-nexus-repository
+    icon: https://raw.githubusercontent.com/stevehipwell/helm-charts/main/charts/nexus3/icon.png
+    keywords:
+    - artifacts
+    - dependency
+    - management
+    - sonatype
+    - nexus
+    - repository
+    maintainers:
+    - email: steve.hipwell@gmail.com
+      name: stevehipwell
+    name: nexus3
+    sources:
+    - https://github.com/sonatype/nexus-public
+    - https://github.com/sonatype/docker-nexus3
+    - https://github.com/stevehipwell/helm-charts/
+    type: application
+    urls:
+    - https://github.com/stevehipwell/helm-charts/releases/download/nexus3-5.28.0/nexus3-5.28.0.tgz
+    version: 5.28.0
+  - annotations:
+      artifacthub.io/alternativeName: nexus
+      artifacthub.io/changes: |-
         - kind: changed
           description: "Update the Nexus3 OCI image to v3.97.0."
     apiVersion: v2
@@ -33427,4 +33462,4 @@ entries:
     urls:
     - https://github.com/stevehipwell/helm-charts/releases/download/vertical-pod-autoscaler-1.0.0/vertical-pod-autoscaler-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-30T13:16:01.83528702Z"
+generated: "2026-11-30T18:35:13.461812096Z"
