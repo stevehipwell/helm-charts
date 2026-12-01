@@ -8,7 +8,7 @@ Helm chart to install Thanos; a set of components that can be composed into a hi
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> |  |
 

@@ -8,7 +8,7 @@ Helm chart for PlantUML Server, a web application to generate UML diagrams on-th
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> |  |
 

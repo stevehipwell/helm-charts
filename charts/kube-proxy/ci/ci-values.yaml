@@ -2,4 +2,11 @@ image:
   tag: v1.32.3
 
 apiServer:
-  endpoint: 127.0.0.1
+  # kind control plane node for the default `chart-testing` cluster.
+  endpoint: https://chart-testing-control-plane:6443
+
+config:
+  conntrack:
+    # kind nodes are containers so can't write to `/proc/sys/net/netfilter`; skip setting `nf_conntrack_max` as kind does for its own kube-proxy.
+    maxPerCore: 0
+    min: 0

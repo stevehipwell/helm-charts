@@ -8,7 +8,7 @@ Helm chart for Sonatype Nexus 3 OSS.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> |  |
 

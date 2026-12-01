@@ -2,7 +2,7 @@ apiVersion: v2
 name: vertical-pod-autoscaler
 description: Helm chart for the Vertical Pod Autoscaler.
 type: application
-version: 1.13.0
+version: 1.13.1
 appVersion: 1.8.1
 keywords:
   - kubernetes

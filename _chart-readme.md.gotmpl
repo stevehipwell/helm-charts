@@ -40,7 +40,9 @@ helm upgrade --install {{ template "chart.name" . }} stevehipwell/{{ template "c
 
 {{ template "chart.requirementsSection" . }}
 
-{{ template "chart.valuesSection" . }}
+{{ template "chart.valuesSectionMd" . }}
+
+{{ template "extra.docs" . }}
 
 ----------------------------------------------
 
