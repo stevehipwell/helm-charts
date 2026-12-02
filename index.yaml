@@ -29220,6 +29220,39 @@ entries:
       artifacthub.io/alternativeName: tigera
       artifacthub.io/changes: |-
         - kind: changed
+          description: "Update the Tigera Operator OCI image to v1.44.1 (Calico v3.33.1)."
+    apiVersion: v2
+    appVersion: 1.44.1
+    created: "2026-12-02T12:38:13.889079553Z"
+    description: Helm chart to install the Tigera Operator for managing Calico.
+    digest: 67a484660409c939623ec3b7712a1457637b202a8bfaf447f991e0c7acf0efe1
+    home: https://www.tigera.io/
+    icon: https://raw.githubusercontent.com/stevehipwell/helm-charts/main/charts/tigera-operator/icon.png
+    keywords:
+    - kubernetes
+    - cni
+    - calico
+    - tigera
+    - operator
+    - network
+    - policy
+    - plugin
+    maintainers:
+    - email: steve.hipwell@gmail.com
+      name: stevehipwell
+    name: tigera-operator
+    sources:
+    - https://github.com/tigera/operator
+    - https://github.com/projectcalico/calico
+    - https://github.com/stevehipwell/helm-charts/
+    type: application
+    urls:
+    - https://github.com/stevehipwell/helm-charts/releases/download/tigera-operator-2.15.1/tigera-operator-2.15.1.tgz
+    version: 2.15.1
+  - annotations:
+      artifacthub.io/alternativeName: tigera
+      artifacthub.io/changes: |-
+        - kind: changed
           description: "Update the Tigera Operator OCI image to v1.44.0 (Calico v3.33.0)."
     apiVersion: v2
     appVersion: 1.44.0
@@ -33505,4 +33538,4 @@ entries:
     urls:
     - https://github.com/stevehipwell/helm-charts/releases/download/vertical-pod-autoscaler-1.0.0/vertical-pod-autoscaler-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-02T09:51:47.946042813Z"
+generated: "2026-12-02T12:38:13.890167704Z"
