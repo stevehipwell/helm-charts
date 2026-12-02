@@ -32471,6 +32471,49 @@ entries:
   - annotations:
       artifacthub.io/changes: |-
         - kind: changed
+          description: "Change liveness probes to have a delay (5 seconds) and to be stricter (failure threshold of 3)."
+        - kind: changed
+          description: "Change readiness probes to be stricter (failure threshold of 3)."
+        - kind: fixed
+          description: "Fixed the watch verb typo for */scale resources in the admission controller ClusterRole."
+      artifacthub.io/crds: |
+        - kind: VerticalPodAutoscalerCheckpoint
+          version: v1
+          name: verticalpodautoscalercheckpoints.autoscaling.k8s.io
+          displayName: VerticalPodAutoscalerCheckpoint
+          description: Represents the checkpoint of the internal state of VPA that is used for recovery after recommender's restart.
+        - kind: VerticalPodAutoscaler
+          version: v1
+          name: verticalpodautoscalers.autoscaling.k8s.io
+          displayName: VerticalPodAutoscaler
+          description: Represents the configuration for a vertical pod autoscaler, which automatically manages pod resources based on historical and real time resource utilization.
+    apiVersion: v2
+    appVersion: 1.8.1
+    created: "2026-12-02T09:51:47.944087593Z"
+    description: Helm chart for the Vertical Pod Autoscaler.
+    digest: c4341b0c117e4257ef32745d9c2935b0681d0f067ec22162d95b70f6ad6f932c
+    home: https://github.com/kubernetes/autoscaler/
+    icon: https://raw.githubusercontent.com/stevehipwell/helm-charts/main/charts/vertical-pod-autoscaler/icon.png
+    keywords:
+    - kubernetes
+    - autoscale
+    - autoscaling
+    - vertical
+    - vpa
+    maintainers:
+    - email: steve.hipwell@gmail.com
+      name: stevehipwell
+    name: vertical-pod-autoscaler
+    sources:
+    - https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler/
+    - https://github.com/stevehipwell/helm-charts/
+    type: application
+    urls:
+    - https://github.com/stevehipwell/helm-charts/releases/download/vertical-pod-autoscaler-1.13.1/vertical-pod-autoscaler-1.13.1.tgz
+    version: 1.13.1
+  - annotations:
+      artifacthub.io/changes: |-
+        - kind: changed
           description: "Update the Vertical Pod Autoscaler OCI image version to v1.8.1."
         - kind: changed
           description: "Switched to per component RBAC templates for easier management of resources, this includes renaming the resources."
@@ -33462,4 +33505,4 @@ entries:
     urls:
     - https://github.com/stevehipwell/helm-charts/releases/download/vertical-pod-autoscaler-1.0.0/vertical-pod-autoscaler-1.0.0.tgz
     version: 1.0.0
-generated: "2026-11-30T18:35:13.461812096Z"
+generated: "2026-12-02T09:51:47.946042813Z"
