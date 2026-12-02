@@ -14,6 +14,12 @@
 
 ## [UNRELEASED]
 
+## [v2.15.1] - 2026-12-01
+
+### Changed
+
+- Update the _Tigera Operator_ OCI image to [v1.44.1](https://github.com/tigera/operator/releases/tag/v1.44.1) (_Calico_ [v3.33.1](https://github.com/projectcalico/calico/releases/tag/v3.33.1)). ([#1427](https://github.com/stevehipwell/helm-charts/pull/1427)) @stevehipwell
+
 ## [v2.15.0] - 2026-10-02
 
 ### Changed
@@ -692,6 +698,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/stevehipwell/helm-charts/tree/main/charts/tigera-operator
+[v2.15.1]: https://github.com/stevehipwell/helm-charts/releases/tag/tigera-operator-2.15.1
 [v2.15.0]: https://github.com/stevehipwell/helm-charts/releases/tag/tigera-operator-2.15.0
 [v2.14.2]: https://github.com/stevehipwell/helm-charts/releases/tag/tigera-operator-2.14.2
 [v2.14.1]: https://github.com/stevehipwell/helm-charts/releases/tag/tigera-operator-2.14.1
