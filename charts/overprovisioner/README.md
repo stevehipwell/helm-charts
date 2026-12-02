@@ -8,7 +8,7 @@ Helm chart for overprovisioning Kubernetes clusters.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> |  |
 

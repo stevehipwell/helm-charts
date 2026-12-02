@@ -8,7 +8,7 @@ Helm chart for configuring Kubernetes nodes via a DaemonSet init container.
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> |  |
 

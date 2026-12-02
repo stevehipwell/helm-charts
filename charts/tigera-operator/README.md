@@ -10,7 +10,7 @@ It is possible to use the _Tigera Operator_ for other use-cases by installing ad
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> |  |
 

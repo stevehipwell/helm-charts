@@ -3,83 +3,112 @@
 # Declare variables to be passed into your templates.
 
 # -- Image pull secrets.
+# @section -- Global
 imagePullSecrets: []
 
 # -- (string) Override the name of the chart.
+# @section -- Global
 nameOverride:
 
 # -- (string) Override the full name of the chart.
+# @section -- Global
 fullnameOverride:
 
 # -- Labels to add to all chart resources.
+# @section -- Global
 commonLabels: {}
 
 rbac:
   # -- If `true`, create `ClusterRole` & `ClusterRoleBinding` resources to enable access to the Kubernetes API.
+  # @section -- Global
   create: true
   # -- If `true`, create aggregated `ClusterRoles` that extend the existing `ClusterRoles` `view`, `edit` and `admin` to permit view/edit operations on `VerticalPodAutoscaler` resources; see also the [Kubernetes docs about this feature](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#aggregated-clusterroles)
+  # @section -- Global
   createAggregateRoles: false
 
 serviceMonitor:
   # -- If `true`, create a `ServiceMonitor` to support collecting metrics via the _Prometheus Operator_.
+  # @section -- Global
   enabled: false
   # -- Additional labels for the service monitor.
+  # @section -- Global
   additionalLabels: {}
   # -- Additional endpoint configuration for the service monitor endpoint.
+  # @section -- Global
   endpointConfig: {}
 
 # -- Log level for all components.
+# @section -- Global
 logLevel: 4
 
 # -- If `true`, only deploy the _Recommender_ component.
+# @section -- Global
 recommenderOnly: false
 
 admissionController:
   image:
     # -- Image repository for the _Admission Controller_ default container.
+    # @section -- Admission Controller
     repository: registry.k8s.io/autoscaling/vpa-admission-controller
-    # -- (string) Image tag for the _Admission Controller_ default container; this will default to `.Chart.AppVersion` if not set.
+    # -- (string) Image tag for the _Admission Controller_ default container.
+    # @section -- Admission Controller
+    # @default -- `.Chart.AppVersion`
     tag:
     # -- Image pull policy for the _Admission Controller_ default container.
+    # @section -- Admission Controller
     pullPolicy: IfNotPresent
 
   serviceAccount:
     # -- If `true`, create a new `ServiceAccount` for the _Admission Controller_.
+    # @section -- Admission Controller
     create: true
     # -- Labels to add to the _Admission Controller_ service account.
+    # @section -- Admission Controller
     labels: {}
     # -- Annotations to add to the _Admission Controller_ service account.
+    # @section -- Admission Controller
     annotations: {}
     # -- (string) If this is set and `admissionController.serviceAccount.create` is `true` this will be used for the created _Admission Controller_ service account name, if this is set and `admissionController.serviceAccount.create` is `false` then this will define an existing service account to use.
+    # @section -- Admission Controller
     name:
 
   service:
     # -- Annotations to add to the _Admission Controller_ service.
+    # @section -- Admission Controller
     annotations: {}
 
   # -- Number of _Admission Controller_ replicas to create.
+  # @section -- Admission Controller
   replicas: 1
 
   # -- Update strategy for the _Admission Controller_.
+  # @section -- Admission Controller
   updateStrategy: {}
 
   podDisruptionBudget:
     # -- If `true`, create a `PodDisruptionBudget` for the _Admission Controller_.
+    # @section -- Admission Controller
     enabled: false
     # -- (string) Minimum number of available pods for the _Admission Controller_; either a number or a percentage.
+    # @section -- Admission Controller
     minAvailable:
     # -- (string) Minimum number of unavailable pods for the _Admission Controller_; either a number or a percentage.
+    # @section -- Admission Controller
     maxUnavailable:
     # -- (string) Unhealthy pod eviction policy for the _Admission Controller_ PDB.
+    # @section -- Admission Controller
     unhealthyPodEvictionPolicy:
 
   # -- Labels to add to the _Admission Controller_ pod.
+  # @section -- Admission Controller
   podLabels: {}
 
   # -- Annotations to add to the _Admission Controller_ pod.
+  # @section -- Admission Controller
   podAnnotations: {}
 
   # -- Security context for the _Admission Controller_ pod.
+  # @section -- Admission Controller
   # @default -- See _values.yaml_
   podSecurityContext:
     runAsNonRoot: true
@@ -88,12 +117,15 @@ admissionController:
       type: RuntimeDefault
 
   # -- (string) Priority class name for the _Admission Controller_.
+  # @section -- Admission Controller
   priorityClassName:
 
   # -- (int) Termination grace period for the _Admission Controller_; in seconds.
+  # @section -- Admission Controller
   terminationGracePeriodSeconds:
 
   # -- Security context for the _Admission Controller_ default container.
+  # @section -- Admission Controller
   # @default -- See _values.yaml_
   securityContext:
     privileged: false
@@ -107,112 +139,141 @@ admissionController:
         - ALL
 
   # -- Additional environment variables for the _Admission Controller_ default container.
+  # @section -- Admission Controller
   extraEnv: []
 
   # -- Additional args for the _Admission Controller_ default container.
+  # @section -- Admission Controller
   extraArgs: []
 
   # -- Liveness probe configuration for the _Admission Controller_ default container.
+  # @section -- Admission Controller
   # @default -- See _values.yaml_
   livenessProbe:
     httpGet:
       path: /health-check
       port: http-metrics
-    initialDelaySeconds: 0
+      scheme: HTTP
+    initialDelaySeconds: 5
     periodSeconds: 10
-    timeoutSeconds: 1
-    successThreshold: 1
-    failureThreshold: 10
+    failureThreshold: 3
 
   # -- Readiness probe configuration for the _Admission Controller_ default container.
+  # @section -- Admission Controller
   # @default -- See _values.yaml_
   readinessProbe:
     httpGet:
       path: /health-check
       port: http-metrics
-    initialDelaySeconds: 0
+      scheme: HTTP
     periodSeconds: 10
-    timeoutSeconds: 1
-    successThreshold: 1
-    failureThreshold: 10
+    failureThreshold: 3
 
   # -- Resources for the _Admission Controller_ default container.
+  # @section -- Admission Controller
   resources: {}
 
   # -- Node selector labels for scheduling the _Admission Controller_.
+  # @section -- Admission Controller
   nodeSelector: {}
 
   # -- Affinity settings for scheduling the _Admission Controller_ component. If an explicit label selector is not provided for pod affinity or pod anti-affinity one will be created from the pod selector labels.
+  # @section -- Admission Controller
   affinity: {}
 
   # -- Topology spread constraints for scheduling for the _Admission Controller_ component. If an explicit label selector is not provided one will be created from the pod selector labels.
+  # @section -- Admission Controller
   topologySpreadConstraints: []
 
   # -- Node taints the _Admission Controller_ will be tolerate for scheduling.
+  # @section -- Admission Controller
   tolerations: []
 
   webhook:
     # -- Name of the _Admission Controller_ webhook to create.
+    # @section -- Admission Controller
     name: vpa-webhook-config
 
   certManager:
     # -- If `true`, create a `Certificate` resource for the _Admission Controller_ webhook.
+    # @section -- Admission Controller
     enabled: false
     # -- `Issuer` kind for the _Admission Controller_ webhook certificate.
+    # @section -- Admission Controller
     issuerKind: Issuer
     # -- `Issuer` name for the _Admission Controller_ webhook certificate; if not provided an `Issuer` will be created.
+    # @section -- Admission Controller
     issuerName:
 
 recommender:
   image:
     # -- Image repository for the _Recommender_ default container.
+    # @section -- Recommender
     repository: registry.k8s.io/autoscaling/vpa-recommender
-    # -- (string) Image tag for the _Recommender_ default container; this will default to `.Chart.AppVersion` if not set.
+    # -- (string) Image tag for the _Recommender_ default container.
+    # @section -- Recommender
+    # @default -- `.Chart.AppVersion`
     tag:
     # -- Image pull policy for the _Recommender_ default container.
+    # @section -- Recommender
     pullPolicy: IfNotPresent
 
   serviceAccount:
     # -- If `true`, create a new `ServiceAccount` for the _Recommender_.
+    # @section -- Recommender
     create: true
     # -- Labels to add to the _Recommender_ service account.
+    # @section -- Recommender
     labels: {}
     # -- Annotations to add to the _Recommender_ service account.
+    # @section -- Recommender
     annotations: {}
     # -- (string) If this is set and `admissionController.serviceAccount.create` is `true` this will be used for the created _Recommender_ service account name, if this is set and `admissionController.serviceAccount.create` is `false` then this will define an existing service account to use.
+    # @section -- Recommender
     name:
 
   service:
     # -- Annotations to add to the _Recommender_ service.
+    # @section -- Recommender
     annotations: {}
 
   # -- Number of _Recommender_ replicas to create.
+  # @section -- Recommender
   replicas: 1
 
   leaderElect:
     # -- Name of resource object that is used for locking during leader election for the _Recommender_.
+    # @section -- Recommender
     name: vpa-recommender
 
   # -- Update strategy for the _Recommender_.
+  # @section -- Recommender
   updateStrategy: {}
 
   podDisruptionBudget:
     # -- If `true`, create a `PodDisruptionBudget` for the _Recommender_.
+    # @section -- Recommender
     enabled: false
     # -- (string) Minimum number of available pods for the _Recommender_; either a number or a percentage.
+    # @section -- Recommender
     minAvailable:
     # -- (string) Minimum number of unavailable pods for the _Recommender_; either a number or a percentage.
+    # @section -- Recommender
     maxUnavailable:
     # -- (string) Unhealthy pod eviction policy for the _Recommender_ PDB.
+    # @section -- Recommender
     unhealthyPodEvictionPolicy:
 
   # -- Labels to add to the _Recommender_ pod.
+  # @section -- Recommender
   podLabels: {}
 
   # -- Annotations to add to the _Recommender_ pod.
+  # @section -- Recommender
   podAnnotations: {}
 
   # -- Security context for the _Recommender_ pod.
+  # @section -- Recommender
   # @default -- See _values.yaml_
   podSecurityContext:
     runAsNonRoot: true
@@ -221,12 +282,15 @@ recommender:
       type: RuntimeDefault
 
   # -- (string) Priority class name for the _Recommender_.
+  # @section -- Recommender
   priorityClassName:
 
   # -- (int) Termination grace period for the _Recommender_; in seconds.
+  # @section -- Recommender
   terminationGracePeriodSeconds:
 
   # -- Security context for the _Recommender_ default container.
+  # @section -- Recommender
   # @default -- See _values.yaml_
   securityContext:
     privileged: false
@@ -240,100 +304,125 @@ recommender:
         - ALL
 
   # -- Additional environment variables for the _Recommender_ default container.
+  # @section -- Recommender
   extraEnv: []
 
   # -- Additional args for the _Recommender_ default container.
+  # @section -- Recommender
   extraArgs: []
 
   # -- Liveness probe configuration for the _Recommender_ default container.
+  # @section -- Recommender
   # @default -- See _values.yaml_
   livenessProbe:
     httpGet:
       path: /health-check
       port: http-metrics
-    initialDelaySeconds: 0
+      scheme: HTTP
+    initialDelaySeconds: 5
     periodSeconds: 10
-    timeoutSeconds: 1
-    successThreshold: 1
-    failureThreshold: 10
+    failureThreshold: 3
 
   # -- Readiness probe configuration for the _Recommender_ default container.
+  # @section -- Recommender
   # @default -- See _values.yaml_
   readinessProbe:
     httpGet:
       path: /health-check
       port: http-metrics
-    initialDelaySeconds: 0
+      scheme: HTTP
     periodSeconds: 10
-    timeoutSeconds: 1
-    successThreshold: 1
-    failureThreshold: 10
+    failureThreshold: 3
 
   # -- Resources for the _Recommender_ default container.
+  # @section -- Recommender
   resources: {}
 
   # -- Node selector labels for scheduling the _Recommender_.
+  # @section -- Recommender
   nodeSelector: {}
 
   # -- Affinity settings for scheduling the _Recommender_ component. If an explicit label selector is not provided for pod affinity or pod anti-affinity one will be created from the pod selector labels.
+  # @section -- Recommender
   affinity: {}
 
   # -- Topology spread constraints for scheduling for the _Recommender_ component. If an explicit label selector is not provided one will be created from the pod selector labels.
+  # @section -- Recommender
   topologySpreadConstraints: []
 
   # -- Node taints the _Recommender_ will be tolerate for scheduling.
+  # @section -- Recommender
   tolerations: []
 
 updater:
   image:
     # -- Image repository for the _Updater_ default container.
+    # @section -- Updater
     repository: registry.k8s.io/autoscaling/vpa-updater
-    # -- (string) Image tag for the _Updater_ default container; this will default to `.Chart.AppVersion` if not set.
+    # -- (string) Image tag for the _Updater_ default container.
+    # @section -- Updater
+    # @default -- `.Chart.AppVersion`
     tag:
     # -- Image pull policy for the _Updater_ default container.
+    # @section -- Updater
     pullPolicy: IfNotPresent
 
   serviceAccount:
     # -- If `true`, create a new `ServiceAccount` for the _Updater_.
+    # @section -- Updater
     create: true
     # -- Labels to add to the _Updater_ service account.
+    # @section -- Updater
     labels: {}
     # -- Annotations to add to the _Updater_ service account.
+    # @section -- Updater
     annotations: {}
     # -- (string) If this is set and `admissionController.serviceAccount.create` is `true` this will be used for the created _Updater_ service account name, if this is set and `admissionController.serviceAccount.create` is `false` then this will define an existing service account to use.
+    # @section -- Updater
     name:
 
   service:
     # -- Annotations to add to the _Updater_ service.
+    # @section -- Updater
     annotations: {}
 
   # -- Number of _Updater_ replicas to create.
+  # @section -- Updater
   replicas: 1
 
   leaderElect:
     # -- Name of resource object that is used for locking during leader election for the _Updater_.
+    # @section -- Updater
     name: vpa-updater
 
   # -- Update strategy for the _Updater_.
+  # @section -- Updater
   updateStrategy: {}
 
   podDisruptionBudget:
     # -- If `true`, create a `PodDisruptionBudget` for the _Updater_.
+    # @section -- Updater
     enabled: false
     # -- (string) Minimum number of available pods for the _Updater_; either a number or a percentage.
+    # @section -- Updater
     minAvailable:
     # -- (string) Minimum number of unavailable pods for the _Updater_; either a number or a percentage.
+    # @section -- Updater
     maxUnavailable:
     # -- (string) Unhealthy pod eviction policy for the _Updater_ PDB.
+    # @section -- Updater
     unhealthyPodEvictionPolicy:
 
   # -- Labels to add to the _Updater_ pod.
+  # @section -- Updater
   podLabels: {}
 
   # -- Annotations to add to the _Updater_ pod.
+  # @section -- Updater
   podAnnotations: {}
 
   # -- Security context for the _Updater_ pod.
+  # @section -- Updater
   # @default -- See _values.yaml_
   podSecurityContext:
     runAsNonRoot: true
@@ -342,12 +431,15 @@ updater:
       type: RuntimeDefault
 
   # -- (string) Priority class name for the _Updater_.
+  # @section -- Updater
   priorityClassName:
 
   # -- (int) Termination grace period for the _Updater_; in seconds.
+  # @section -- Updater
   terminationGracePeriodSeconds:
 
   # -- Security context for the _Updater_ default container.
+  # @section -- Updater
   # @default -- See _values.yaml_
   securityContext:
     privileged: false
@@ -361,46 +453,52 @@ updater:
         - ALL
 
   # -- Additional environment variables for the _Updater_ default container.
+  # @section -- Updater
   extraEnv: []
 
   # -- Additional args for the _Updater_ default container.
+  # @section -- Updater
   extraArgs: []
 
   # -- Liveness probe configuration for the _Updater_ default container.
+  # @section -- Updater
   # @default -- See _values.yaml_
   livenessProbe:
     httpGet:
       path: /health-check
       port: http-metrics
-    initialDelaySeconds: 0
+      scheme: HTTP
+    initialDelaySeconds: 5
     periodSeconds: 10
-    timeoutSeconds: 1
-    successThreshold: 1
-    failureThreshold: 10
+    failureThreshold: 3
 
   # -- Readiness probe configuration for the _Updater_ default container.
+  # @section -- Updater
   # @default -- See _values.yaml_
   readinessProbe:
     httpGet:
       path: /health-check
       port: http-metrics
-    initialDelaySeconds: 0
+      scheme: HTTP
     periodSeconds: 10
-    timeoutSeconds: 1
-    successThreshold: 1
-    failureThreshold: 10
+    failureThreshold: 3
 
   # -- Resources for the _Updater_ default container.
+  # @section -- Updater
   resources: {}
 
   # -- Node selector labels for scheduling the _Updater_.
+  # @section -- Updater
   nodeSelector: {}
 
   # -- Affinity settings for scheduling the _Updater_ component. If an explicit label selector is not provided for pod affinity or pod anti-affinity one will be created from the pod selector labels.
+  # @section -- Updater
   affinity: {}
 
   # -- Topology spread constraints for scheduling for the _Updater_ component. If an explicit label selector is not provided one will be created from the pod selector labels.
+  # @section -- Updater
   topologySpreadConstraints: []
 
   # -- Node taints the _Updater_ will be tolerate for scheduling.
+  # @section -- Updater
   tolerations: []

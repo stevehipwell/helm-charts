@@ -14,6 +14,13 @@
 
 ## [UNRELEASED]
 
+## [v1.13.1] - 2026-12-01
+
+### Changed
+
+- Change liveness probes to have a delay (5 seconds) and to be stricter (failure threshold of 3). ([#1426](https://github.com/stevehipwell/helm-charts/pull/1426)) @stevehipwell
+- Change readiness probes to be stricter (failure threshold of 3). ([#1426](https://github.com/stevehipwell/helm-charts/pull/1426)) @stevehipwell
+
 ### Fixed
 
 - Fixed the `watch` verb typo for `*/scale` resources in the admission controller `ClusterRole`. ([#1418](https://github.com/stevehipwell/helm-charts/pull/1418)) @fillerimiz
@@ -208,6 +215,7 @@
 RELEASE LINKS
 -->
 [UNRELEASED]: https://github.com/stevehipwell/helm-charts/tree/main/charts/vertical-pod-autoscaler
+[v1.13.1]: https://github.com/stevehipwell/helm-charts/releases/tag/vertical-pod-autoscaler-1.13.1
 [v1.13.0]: https://github.com/stevehipwell/helm-charts/releases/tag/vertical-pod-autoscaler-1.13.0
 [v1.12.1]: https://github.com/stevehipwell/helm-charts/releases/tag/vertical-pod-autoscaler-1.12.1
 [v1.12.0]: https://github.com/stevehipwell/helm-charts/releases/tag/vertical-pod-autoscaler-1.12.0

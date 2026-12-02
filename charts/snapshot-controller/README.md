@@ -8,7 +8,7 @@ Helm chart for the External Snapshotter Snapshot Controller. The CSI snapshotter
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | stevehipwell | <steve.hipwell@gmail.com> |  |
 
