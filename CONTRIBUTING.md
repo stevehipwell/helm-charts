@@ -15,6 +15,6 @@ A pull request should only be opened once an issue has been opened and triaged b
 The following steps need to be completed before submitting a PR for review.
 
 - Make sure any change to _values.yaml_ has an updated [helm-docs](https://github.com/norwoodj/helm-docs) comment
-- Run `helm-docs --template-files=./_templates.gotmpl --template-files=./_chart-readme.md.gotmpl` (you can use the VS Code `helm-docs` task)
+- Run `just docs` to update the chart README.md files and check the changes are as expected
 - Add an entry (or multiple entries) to the _CHANGELOG.md_ file in the chart directory
 - Make sure the PR closes the issue
