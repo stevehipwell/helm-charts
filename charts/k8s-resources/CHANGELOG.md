@@ -23,5 +23,5 @@
 <!--
 RELEASE LINKS
 -->
-[UNRELEASED]: https://github.com/stevehipwell/helm-charts/tree/main/charts/k8s-releases
+[UNRELEASED]: https://github.com/stevehipwell/helm-charts/tree/main/charts/k8s-resources
 [v0.1.0]: https://github.com/stevehipwell/helm-charts/releases/tag/k8s-resources-0.1.0
