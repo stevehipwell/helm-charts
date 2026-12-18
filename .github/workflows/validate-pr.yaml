@@ -28,7 +28,7 @@ jobs:
           fetch-depth: 2
 
       - name: Install ghactl
-        uses: action-stars/ghactl-action@ee93644a33e63f19d4af8cee920710fdff236af8 # v0.1.0
+        uses: action-stars/ghactl-action@a980637e02432e06da7d86f5de07c0cc62e0f614 # v0.2.0
         with:
           token: ${{ github.token }}
           version: latest
@@ -60,7 +60,7 @@ jobs:
 
   validate:
     name: Validate
-    uses: action-stars/helm-workflows/.github/workflows/validate.yaml@3afea1b7db14d9edfe9b0a916efec36fc580859e # v0.15.1
+    uses: action-stars/helm-workflows/.github/workflows/validate.yaml@d5f91aab4a5c1e02ed0dc23305bfb1b8167159c7 # v0.16.0
     needs: setup
     if: needs.setup.outputs.changed == 'true'
     permissions:
